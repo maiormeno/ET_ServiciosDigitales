@@ -53,6 +53,13 @@
             <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
+
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc11</artifactId>
+            <version>21.20.0.0</version>
+        </dependency>
+
     </dependencies>
 
     <build>
@@ -76,7 +83,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                cl.duoc.evaluaciontransversalmaira/cl.duoc.evaluaciontransversalmaira.HelloApplication
+                                cl.duoc.evaluaciontransversalmaira/cl.duoc.evaluaciontransversalmaira.App
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
