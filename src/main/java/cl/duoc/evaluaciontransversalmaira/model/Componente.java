@@ -7,16 +7,14 @@ public class Componente {
 
     private String nombre;
     private String marca;
-    private int cantidad;
     private double duracionHoras;
-    private boolean disponible;
+    private boolean dispoInmediata;
 
-    protected Componente(String nombre, String marca, int cantidad, double duracionHoras, boolean disponible) {
+    protected Componente(String nombre, String marca, double duracionHoras, boolean dispoInmediata) {
         setNombre(nombre);
         setMarca(marca);
-        setCantidad(cantidad);
         setDuracionHoras(duracionHoras);
-        this.disponible = disponible;
+        this.dispoInmediata = dispoInmediata;
     }
 
     public String getNombre() {
@@ -43,18 +41,6 @@ public class Componente {
         this.marca = marca.trim();
     }
 
-    public int getCantidad() {
-        return cantidad;
-    }
-
-    //cantidad solo puede ser 1
-    public void setCantidad(int cantidad) {
-        if(cantidad != 1) {
-            throw new IllegalArgumentException("Solo se puede un componente");
-        }
-        this.cantidad = cantidad;
-    }
-
     public double getDuracionHoras() {
         return duracionHoras;
     }
@@ -68,12 +54,12 @@ public class Componente {
         this.duracionHoras = duracionHoras;
     }
 
-    public boolean isDisponible() {
-        return disponible;
+    public boolean isDispoInmediata() {
+        return dispoInmediata;
     }
 
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
+    public void setDispoInmediata(boolean dispoInmediata) {
+        this.dispoInmediata = dispoInmediata;
     }
 
     //Metodos de comportamiento

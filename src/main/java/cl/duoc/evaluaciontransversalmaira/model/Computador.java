@@ -8,8 +8,8 @@ public class Computador extends Componente implements Inventariable{
     private boolean presentaImagen;
     private boolean esInventariable;
 
-    protected Computador(String nombre, String marca, int cantidad, double duracionHoras, boolean disponible, String codigo, boolean presentaImagen, boolean esInventariable) {
-        super(nombre, marca, cantidad, duracionHoras, disponible);
+    protected Computador(String nombre, String marca, double duracionHoras, boolean dispoInmediata, String codigo, boolean presentaImagen, boolean esInventariable) {
+        super(nombre, marca, duracionHoras, dispoInmediata);
         setCodigo(codigo);
         this.presentaImagen = presentaImagen;
         this.esInventariable = esInventariable;
