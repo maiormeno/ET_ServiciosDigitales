@@ -10,10 +10,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import cl.duoc.evaluaciontransversalmaira.model.Computador;
-import cl.duoc.evaluaciontransversalmaira.model.Componente;
-import cl.duoc.evaluaciontransversalmaira.model.Periferico;
-
 
 
 public class MainController {
@@ -109,18 +105,72 @@ public class MainController {
     //Editar
     @FXML
     private void onEditar() {
+        Componente seleccionado = tabla.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarError("Selecciona un componente de la tabla para editar.");
+            return;
+        }
+
+        componenteEnEdicion = seleccionado;
+        cbTipo.setValue(seleccionado.getTipo());
+        cbTipo.setDisable(true);
+        txtNombre.setText(seleccionado.getNombre());
+        txtMarca.setText(seleccionado.getMarca());
+        txtDuracionHoras.setText(String.valueOf(seleccionado.getDuracionHoras()));
+        chkDispoInmediata.setSelected(seleccionado.isDispoInmediata());
+
+        if (seleccionado instanceof Computador computador) {
+            txtCodigo.setText(computador.getCodigo());
+            chkPresentaImagen.setSelected(computador.isPresentaImagen());
+            chkInventariable.setSelected(computador.isEsInventariable());
+
+        } else if (seleccionado instanceof Periferico periferico) {
+            chkEstado.setSelected(periferico.isBuenEstado());
+        }
+
+        btnSolicitar.setText("Guardar cambios");
+        btnCancelar.setDisable(false);
+        txtNombre.requestFocus();
+
+        mostrarInfo("Editando " + describir(seleccionado) + "Modifica sus datos y guarda cambios.");
+
 
     }
 
     //Cancelar edición
     @FXML
     private void onCancelar() {
-
+        limpiarRegistro();
+        mostrarInfo("Edición cancelada.");
     }
 
     //Eliminar
     @FXML
     private void onEliminar() {
+        if (!hayDao()) {
+            return;
+        }
+
+        Componente seleccionado = tabla.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarError("Selecciona el componente de la tabla a eliminar.");
+            return;
+        }
+
+        try {
+            dao.eliminar(seleccionado.getId());
+
+            if (componenteEnEdicion != null && componenteEnEdicion.getId() == seleccionado.getId()) {
+                limpiarRegistro();
+            }
+
+            cargarTabla();
+            mostrarExito(describir(seleccionado) + " se ha eliminado correctamente.");
+        } catch (PersistenciaException e) {
+            mostrarError(e.getMessage());
+        }
 
     }
 
@@ -161,7 +211,7 @@ public class MainController {
 
         String nombre = txtNombre.getText();
         String marca = txtMarca.getText();
-        double duracionHoras = leerDecimal(txtDuracionHoras.getText(), "La duración debe ser un número");
+        double duracionHoras = leerDecimal(txtDuracionHoras.getText());
         boolean dispoInmediata = chkDispoInmediata.isSelected();
 
         if(Computador.TIPO.equals(tipo)) {
@@ -171,11 +221,11 @@ public class MainController {
     }
 
     //Para corregir los decimales
-    private double leerDecimal(String texto, String mensajeError) {
+    private double leerDecimal(String texto) {
         try {
             return Double.parseDouble(texto.trim().replace(',', '.'));
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(mensajeError);
+            throw new IllegalArgumentException("La duración debe ser un número");
         }
     }
 
