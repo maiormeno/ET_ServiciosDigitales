@@ -1,6 +1,7 @@
 package cl.duoc.evaluaciontransversalmaira.controller;
 
 import cl.duoc.evaluaciontransversalmaira.dao.ComponenteDAO;
+import cl.duoc.evaluaciontransversalmaira.dao.OracleComponenteDAO;
 import cl.duoc.evaluaciontransversalmaira.dao.PersistenciaException;
 import cl.duoc.evaluaciontransversalmaira.model.Componente;
 import cl.duoc.evaluaciontransversalmaira.model.Computador;
@@ -15,7 +16,7 @@ import javafx.scene.control.*;
 public class MainController {
 
     //Agregar el DAO
-    private final ComponenteDAO dao = null;
+    private final ComponenteDAO dao = new OracleComponenteDAO();
 
     //Componente
     @FXML private ComboBox<String> cbTipo;
