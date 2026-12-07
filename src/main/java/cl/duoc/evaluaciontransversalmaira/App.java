@@ -8,7 +8,7 @@ import javafx.stage.Stage;
 public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("view/main-view.fmxl"));
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("main-view.fxml"));
         Scene scene = new Scene(loader.load());
         stage.setTitle("Servicios Digitales - Préstamo de componentes");
         stage.setScene(scene);

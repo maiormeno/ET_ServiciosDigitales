@@ -3,7 +3,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="608.0" prefWidth="911.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="608.0" prefWidth="911.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+fx:controller="cl.duoc.evaluaciontransversalmaira.controller.MainController">
    <children>
       <Label prefHeight="29.0" prefWidth="928.0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-background-color: black; -fx-text-fill: yellow;" text="Préstamo de Componentes - Servicios Digitales DUOC UC " />
       <HBox prefHeight="522.0" prefWidth="911.0">
