@@ -74,11 +74,59 @@ public class OracleComponenteDAO implements ComponenteDAO {
 
     @Override
     public void actualizar(Componente componente) throws PersistenciaException {
+        String sql = (componente instanceof Computador) ? UPDATE_COMPUTADOR : UPDATE_PERIFERICO;
 
+        try (Connection con = ConexionBD.getConnection(); PreparedStatement ps = con.prepareStatement(sql);
+        ) {
+            ps.setString(1,componente.getNombre());
+            ps.setString(2,componente.getMarca());
+            ps.setDouble(3,componente.getDuracionHoras());
+            ps.setBoolean(4,componente.isDispoInmediata());
+
+            if (componente instanceof Computador) {
+                Computador computador = (Computador) componente;
+
+                ps.setString(5,computador.getCodigo());
+                ps.setBoolean(6,computador.isPresentaImagen());
+                ps.setBoolean(7,computador.isEsInventariable());
+
+            } else {
+                Periferico periferico = (Periferico) componente;
+
+                ps.setBoolean(5,periferico.isBuenEstado());
+            }
+
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al actualizar componente: " + e.getMessage());
+        }
     }
 
     @Override
     public void eliminar(int id) throws PersistenciaException {
 
+        try (Connection con = ConexionBD.getConnection(); PreparedStatement ps = con.prepareStatement(DELETE)) {
+
+            ps.setInt(1, id);
+
+            ps.execute();
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al eliminar componente: " + e.getMessage());
+        }
+    }
+
+    public void eliminar(Componente componente) throws PersistenciaException {
+
+        try (Connection con = ConexionBD.getConnection(); PreparedStatement ps = con.prepareStatement(DELETE)) {
+
+            ps.setInt(1, componente.getId());
+
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al eliminar componente: " + e.getMessage());
+        }
     }
 }
