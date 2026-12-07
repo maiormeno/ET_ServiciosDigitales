@@ -5,6 +5,7 @@ public class Componente {
     public static final int DURACION_MIN = 1;
     public static final int DURACION_MAX = 48;
 
+    private int id;
     private String nombre;
     private String marca;
     private double duracionHoras;
@@ -15,6 +16,17 @@ public class Componente {
         setMarca(marca);
         setDuracionHoras(duracionHoras);
         this.dispoInmediata = dispoInmediata;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        if (id < 0) {
+            throw new IllegalArgumentException("El id no puede ser negativo.");
+        }
+        this.id = id;
     }
 
     public String getNombre() {
