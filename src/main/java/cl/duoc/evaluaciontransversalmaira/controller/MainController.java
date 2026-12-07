@@ -87,7 +87,6 @@ public class MainController {
             return;
         }
 
-        /*
         try {
             if(componenteEnEdicion == null) {
                 dao.insertar(componente);
@@ -104,7 +103,7 @@ public class MainController {
         } catch (PersistenciaException e) {
             mostrarError(e.getMessage());
         }
-        */
+
     }
 
     //Editar
@@ -135,7 +134,7 @@ public class MainController {
             return;
         }
         try {
-            //tabla.setItems(FXCollections.observableArrayList(dao.obtenerTodos)); completar después del dao
+            tabla.setItems(FXCollections.observableArrayList(dao.obtenerTodos()));
 
         } catch (PersistenciaException e) {
             tabla.getItems().clear();

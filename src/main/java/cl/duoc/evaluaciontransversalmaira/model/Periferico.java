@@ -6,7 +6,7 @@ public class Periferico extends Componente{
 
     private boolean buenEstado;
 
-    protected Periferico(String nombre, String marca, double duracionHoras, boolean dispoInmediata, boolean buenEstado) {
+    public Periferico(String nombre, String marca, double duracionHoras, boolean dispoInmediata, boolean buenEstado) {
         super(nombre, marca, duracionHoras, dispoInmediata);
         this.buenEstado = buenEstado;
     }
