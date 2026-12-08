@@ -71,7 +71,7 @@ public class MainController {
 
     //Solicitar
     @FXML
-    private void onSolicitar() {
+    private void onRegistrar() {
         if(!hayDao()) {
             return;
         }
