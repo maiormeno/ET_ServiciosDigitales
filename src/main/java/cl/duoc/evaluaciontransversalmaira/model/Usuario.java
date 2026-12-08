@@ -1,5 +1,7 @@
 package cl.duoc.evaluaciontransversalmaira.model;
 
+import java.util.Objects;
+
 //Entidad relacionada
 public class Usuario {
 
@@ -89,5 +91,26 @@ public class Usuario {
     }
 
     //Metodos de comportamiento
+    @Override
+    public boolean equals(Object otro) {
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Usuario usuario)) {
+            return false;
+        }
+        return Objects.equals(run, usuario.run);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(run);
+    }
+
+    @Override
+    public String toString() {
+        return pnombre + " " + papellido + " " + run;
+    }
 
 }

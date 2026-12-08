@@ -3,28 +3,31 @@ package cl.duoc.evaluaciontransversalmaira.model;
 public class Computador extends Componente implements Inventariable{
 
     public static final String TIPO = "Computador";
+    public static final int RAM_MIN = 4;
+    public static final int RAM_MAX = 64;
 
-    private String codigo;
+    private String tipoComputador;
+    private int ram;
     private boolean presentaImagen;
-    private boolean esInventariable;
 
-    public Computador(String nombre, String marca, double duracionHoras, boolean dispoInmediata, String codigo, boolean presentaImagen, boolean esInventariable) {
-        super(nombre, marca, duracionHoras, dispoInmediata);
-        setCodigo(codigo);
+    public Computador(String id, String nombre, String marca, int duracionHoras, Usuario usuario, EstadoPrestamo estado, String tipoComputador, int ram, boolean presentaImagen) {
+        super(id, nombre, marca, duracionHoras, usuario, estado);
+        setTipoComputador(tipoComputador);
+        setRam(ram);
         this.presentaImagen = presentaImagen;
-        this.esInventariable = esInventariable;
     }
 
-    public String getCodigo() {
-        return codigo;
-    }
+   public String getTipoComputador() {
+        return tipoComputador;
+   }
 
-    //el codigo no puede estar nulo ni vacío
-    public void setCodigo(String codigo) {
-        if(codigo == null || codigo.isBlank()) {
-            throw new IllegalArgumentException("El código no puede estar vacío.");
+   //Validacion tipo computador (notebook o escritorio)
+    public void setTipoComputador(String tipoComputador) {
+        if (tipoComputador == null || (!tipoComputador.equalsIgnoreCase("Escritorio") && !tipoComputador.equalsIgnoreCase("Notebook"))) {
+            throw new ValidacionException("tipoComputador", "El tipo debe ser Notebook o Escritorio.");
+
         }
-        this.codigo = codigo.trim();
+        this.tipoComputador = tipoComputador.equalsIgnoreCase("Notebook") ? "Notebook" : "Escritorio";
     }
 
     public boolean isPresentaImagen() {
@@ -43,6 +46,11 @@ public class Computador extends Componente implements Inventariable{
     @Override
     public void setEsInventariable(boolean esInventariable) {
         this.esInventariable = esInventariable;
+    }
+
+    @Override
+    public int calcularPuntajePrioridad() {
+        return 0;
     }
 
     @Override

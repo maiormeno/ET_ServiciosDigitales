@@ -34,7 +34,7 @@ public class MainController {
     @FXML private CheckBox chkEstado;
 
     //Botones
-    @FXML private Button btnSolicitar;
+    @FXML private Button btnRegistrar;
     @FXML private Button btnCancelar;
 
     //Tabla
@@ -130,7 +130,7 @@ public class MainController {
             chkEstado.setSelected(periferico.isBuenEstado());
         }
 
-        btnSolicitar.setText("Guardar cambios");
+        btnRegistrar.setText("Guardar cambios");
         btnCancelar.setDisable(false);
         txtNombre.requestFocus();
 
@@ -258,7 +258,7 @@ public class MainController {
         chkPresentaImagen.setSelected(false);
         chkInventariable.setSelected(false);
         chkEstado.setSelected(false);
-        btnSolicitar.setText("Solicitar");
+        btnRegistrar.setText("Registrar");
         btnCancelar.setDisable(true);
         actualizarCamposPorTipo();
         tabla.getSelectionModel().clearSelection();

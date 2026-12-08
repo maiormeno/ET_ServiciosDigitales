@@ -1,42 +1,52 @@
 package cl.duoc.evaluaciontransversalmaira.model;
 
-public class Componente {
+public abstract class Componente {
 
     public static final int DURACION_MIN = 1;
     public static final int DURACION_MAX = 48;
 
-    private int id;
+    private String id;
     private String nombre;
     private String marca;
-    private double duracionHoras;
-    private boolean dispoInmediata;
+    private int duracionHoras;
+    private Usuario usuario;
+    private EstadoPrestamo estado;
 
-    protected Componente(String nombre, String marca, double duracionHoras, boolean dispoInmediata) {
+    protected Componente(String id, String nombre, String marca, int duracionHoras, Usuario usuario, EstadoPrestamo estado) {
+        setId(id);
         setNombre(nombre);
         setMarca(marca);
         setDuracionHoras(duracionHoras);
-        this.dispoInmediata = dispoInmediata;
+        setUsuario(usuario);
+        this.estado = (estado != null) ? estado : EstadoPrestamo.SOLICITADO;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
-        if (id < 0) {
-            throw new IllegalArgumentException("El id no puede ser negativo.");
+    //Validaciones id - formato
+    public void setId(String id) {
+        if (id == null || id.isBlank()) {
+            throw new ValidacionException("id", "Identificador obligatorio.");
         }
-        this.id = id;
+
+        String idLimpio = id.trim().toUpperCase();
+
+        if (!idLimpio.matches("SD-[CP]")) {
+            throw new ValidacionException("id","Formato incorrecto del identificador.");
+        }
+        this.id = idLimpio;
     }
 
     public String getNombre() {
         return nombre;
     }
 
-    //nombre no puede ser nulo ni vacío
+    //Nombre no puede ser nulo ni vacío
     public void setNombre(String nombre) {
         if(nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("Nombre no puede estar vacío.");
+            throw new ValidacionException("nombre", "Nombre no puede estar vacío.");
         }
         this.nombre = nombre.trim();
     }
@@ -45,38 +55,66 @@ public class Componente {
         return marca;
     }
 
-    //marca no puede ser nulo ni vacío
+    //Marca no puede ser nulo ni vacío
     public void setMarca(String marca) {
         if(marca == null || marca.isBlank()) {
-            throw new IllegalArgumentException("Marca no puede estar vacía.");
+            throw new ValidacionException("marca", "Marca no puede estar vacía.");
         }
         this.marca = marca.trim();
     }
 
-    public double getDuracionHoras() {
+    public int getDuracionHoras() {
         return duracionHoras;
     }
 
-    //la duracionHoras del préstamo solo entre 1 a 48 horas
-    public void setDuracionHoras(double duracionHoras) {
+    //La duracionHoras del préstamo solo entre 1 a 48 horas
+    public void setDuracionHoras(int duracionHoras) {
         if(duracionHoras < DURACION_MIN || duracionHoras > DURACION_MAX) {
-            throw new IllegalArgumentException("La duracion en horas del préstamo es entre 1 y 48");
+            throw new ValidacionException("duracion", "La duracion en horas del préstamo es entre 1 y 48");
 
         }
         this.duracionHoras = duracionHoras;
     }
 
-    public boolean isDispoInmediata() {
-        return dispoInmediata;
+    public Usuario getUsuario() {
+        return usuario;
     }
 
-    public void setDispoInmediata(boolean dispoInmediata) {
-        this.dispoInmediata = dispoInmediata;
+    //Validacion usuario - asignar
+    public void setUsuario(Usuario usuario) {
+        if (usuario == null) {
+            throw new ValidacionException("usuario", "Debe asignar un usuario al prestamo.");
+        }
+        this.usuario = usuario;
     }
+
+    public EstadoPrestamo getEstado() {
+        return estado;
+    }
+
+    //Validaciones estado - excepciones
+    public void setEstado(EstadoPrestamo estado) {
+        if (estado == null) {
+            throw new ValidacionException("estado", "Estado no puede ser nulo.");
+        }
+        this.estado = estado;
+    }
+
 
     //Metodos de comportamiento
-    public String getTipo() {
-        return null;
+
+    //Avance estado
+    public void avanzarEstado() {
+        this.estado = this.estado.siguiente();
     }
+
+    public boolean esEditableEliminable() {
+        return this.estado != EstadoPrestamo.REVISADO;
+    }
+
+    //Calcular puntaje prioridad
+    public abstract int calcularPuntajePrioridad();
+
+    public abstract String getTipo();
 
 }
