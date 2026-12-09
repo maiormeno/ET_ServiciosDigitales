@@ -38,23 +38,50 @@ public class Computador extends Componente implements Inventariable{
         this.presentaImagen = presentaImagen;
     }
 
-    @Override
-    public boolean isEsInventariable() {
-        return esInventariable;
+    public int getRam() {
+        return ram;
     }
 
-    @Override
-    public void setEsInventariable(boolean esInventariable) {
-        this.esInventariable = esInventariable;
+    //Validacion de memoria Ram
+    public void setRam(int ram) {
+        if (ram < RAM_MIN || ram > RAM_MAX) {
+            throw new ValidacionException("ram","La memoria RAM debe estar entre 4 GB y 64 GB.");
+        }
+        this.ram = ram;
     }
 
+
+    //Metodos de comportamiento
     @Override
     public int calcularPuntajePrioridad() {
+        int puntajeBase = 10 + (2 * getDuracionHoras());
+
+        //Si Computador es de Escritorio
+        if ("Escritorio".equalsIgnoreCase(tipoComputador)) {
+            return puntajeBase;
+        }
+
+        //Si Computador es Notebook
+        if("Notebook".equalsIgnoreCase(tipoComputador)) {
+            return puntajeBase + 15;
+        }
         return 0;
     }
 
     @Override
     public String getTipo() {
         return TIPO;
+    }
+
+    //Metodos interfaz
+    @Override
+    public String obtenerCodigoInventario() {
+        return getId();
+    }
+
+    @Override
+    public boolean requiereRevisionTecnica() {
+        //Requiere revision tecnica cuando el estado del computador ser DEVUELTO
+        return getEstado() == EstadoPrestamo.DEVUELTO;
     }
 }

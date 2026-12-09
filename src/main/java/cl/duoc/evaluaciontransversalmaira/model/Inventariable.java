@@ -2,7 +2,7 @@ package cl.duoc.evaluaciontransversalmaira.model;
 
 public interface Inventariable {
 
-    boolean isEsInventariable();
+    String obtenerCodigoInventario();
 
-    void setEsInventariable(boolean esInventariable);
+    boolean requiereRevisionTecnica();
 }
