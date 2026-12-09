@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="MEREMaira" id="7619F123-F674-2BAB-5E62-D57134AC359A" version="3.5">
+<createdBy>Sato</createdBy>
+<createdTime>2026-12-09 18:55:19 UTC</createdTime>
+<ownerDesignName>MEREMaira</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>7619F123-F674-2BAB-5E62-D57134AC359A</designId>
+</OSDM_Design>
