@@ -12,5 +12,5 @@ public interface ComponenteDAO {
 
     void actualizar(Componente componente) throws PersistenciaException;
 
-    void eliminar(int id) throws PersistenciaException;
+    void eliminar(String id) throws PersistenciaException;
 }

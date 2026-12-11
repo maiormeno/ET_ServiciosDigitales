@@ -86,7 +86,13 @@ public class OracleUsuarioDAO implements UsuarioDAO{
 
         try (Connection con = ConexionBD.getConnection(); PreparedStatement ps = con.prepareStatement(DELETE);
         ) {
-            ps.setString(1,usuario.getRun());
+            ps.setString(1, run);
 
+            ps.executeUpdate();
+
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al eliminar usuario: " + e.getMessage(), e);
+        }
     }
 }

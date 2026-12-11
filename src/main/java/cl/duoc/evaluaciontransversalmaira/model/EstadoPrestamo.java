@@ -11,6 +11,10 @@ public enum EstadoPrestamo {
         this.etiqueta = etiqueta;
     }
 
+    public String getEtiqueta() {
+        return etiqueta;
+    }
+
     public EstadoPrestamo siguiente() {
 
         return switch (this) {
@@ -20,7 +24,7 @@ public enum EstadoPrestamo {
         };
     }
 
-    public static EstadoPrestamo desdeTexto(String texto) {
+    public static EstadoPrestamo fromTexto(String texto) {
 
         for (EstadoPrestamo e : values()) {
 

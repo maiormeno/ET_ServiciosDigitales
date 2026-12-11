@@ -8,7 +8,7 @@ import java.sql.SQLException;
 public class ComponenteMapper {
 
     public static Componente mapear(ResultSet rs) throws SQLException {
-        int id = rs.getInt("ID_COMPONENTE");
+        String id = rs.getString("ID_COMPONENTE");
         String tipoComponente = rs.getString("TIPO_COMPONENTE");
         String nombre = rs.getString("NOM_COMPONENTE");
         String marca = rs.getString("MAR_COMPONENTE");

@@ -8,13 +8,11 @@ public class Computador extends Componente implements Inventariable{
 
     private String tipoComputador;
     private int ram;
-    private boolean presentaImagen;
 
-    public Computador(String id, String nombre, String marca, int duracionHoras, Usuario usuario, EstadoPrestamo estado, String tipoComputador, int ram, boolean presentaImagen) {
+    public Computador(String id, String nombre, String marca, int duracionHoras, Usuario usuario, EstadoPrestamo estado, String tipoComputador, int ram) {
         super(id, nombre, marca, duracionHoras, usuario, estado);
         setTipoComputador(tipoComputador);
         setRam(ram);
-        this.presentaImagen = presentaImagen;
     }
 
    public String getTipoComputador() {
@@ -30,13 +28,6 @@ public class Computador extends Componente implements Inventariable{
         this.tipoComputador = tipoComputador.equalsIgnoreCase("Notebook") ? "Notebook" : "Escritorio";
     }
 
-    public boolean isPresentaImagen() {
-        return presentaImagen;
-    }
-
-    public void setPresentaImagen(boolean presentaImagen) {
-        this.presentaImagen = presentaImagen;
-    }
 
     public int getRam() {
         return ram;
