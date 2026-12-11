@@ -10,5 +10,7 @@ public interface UsuarioDAO {
 
     void insertar(Usuario usuario) throws PersistenciaException;
 
+    void actualizar(Usuario usuario) throws PersistenciaException;
+
     void eliminar(String run) throws PersistenciaException;
 }
