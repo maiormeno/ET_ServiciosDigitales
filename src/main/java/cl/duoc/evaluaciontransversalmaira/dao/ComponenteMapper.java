@@ -1,8 +1,6 @@
 package cl.duoc.evaluaciontransversalmaira.dao;
 
-import cl.duoc.evaluaciontransversalmaira.model.Componente;
-import cl.duoc.evaluaciontransversalmaira.model.Computador;
-import cl.duoc.evaluaciontransversalmaira.model.Periferico;
+import cl.duoc.evaluaciontransversalmaira.model.*;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -10,31 +8,37 @@ import java.sql.SQLException;
 public class ComponenteMapper {
 
     public static Componente mapear(ResultSet rs) throws SQLException {
-        int id = rs.getInt("id");
-        String nombre = rs.getString("nombre");
-        String marca = rs.getString("marca");
-        double duracionHoras = rs.getDouble("duracion_horas");
-        boolean dispoInmediata = rs.getBoolean("dispo_inmediata");
+        int id = rs.getInt("ID_COMPONENTE");
+        String tipoComponente = rs.getString("TIPO_COMPONENTE");
+        String nombre = rs.getString("NOM_COMPONENTE");
+        String marca = rs.getString("MAR_COMPONENTE");
+        int duracionHoras = rs.getInt("DUR_HOR_COMPONENTE");
+        EstadoPrestamo estado = EstadoPrestamo.fromTexto(rs.getString("ESTADO_COMPONENTE"));
         Componente componente;
-        int tipo = rs.getInt("id_tipo");
 
-        if(tipo == 1) {
-            //subtipo Computador
-            String codigo = rs.getString("codigo");
-            boolean presentaImagen = rs.getBoolean("presenta_imagen");
-            boolean inventariable = rs.getBoolean("inventariable");
+        //Entidad relacionada (usuario)
+        Usuario usuario = new Usuario(
+                rs.getString("RUN_USUARIO"),
+                rs.getString("PNOMBRE_USUARIO"),
+                rs.getString("PAPELLIDO_USUARIO"),
+                rs.getString("COR_INST_USUARIO")
+        );
 
-            componente = new Computador(nombre, marca, duracionHoras, dispoInmediata, codigo, presentaImagen, inventariable);
+        //Instanciar segun tipo componente
+        if ("Computador".equalsIgnoreCase(tipoComponente)) {
+            String tipoComputador = rs.getString("TIPO_COMPUTADOR");
+
+            int ram = rs.getInt("RAM_COMPUTADOR");
+
+            return new Computador(id, nombre, marca, duracionHoras, usuario, estado, tipoComputador, ram);
 
         } else {
-            //subtipo Periferico
-            boolean buenEstado = rs.getBoolean("buen_estado");
+            String tipoPeriferico = rs.getString("TIPO_PERIFERICO");
 
-            componente = new Periferico(nombre, marca, duracionHoras, dispoInmediata, buenEstado);
+            String conexion = rs.getString("CON_PERIFERICO");
+
+            return new Periferico(id, nombre, marca, duracionHoras, usuario, estado, tipoPeriferico, conexion);
+
         }
-
-        componente.setId(id);
-
-        return componente;
     }
 }
